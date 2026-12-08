@@ -6253,6 +6253,7 @@ mod search_pagination_adapter_tests {
                     )?;
                     flectar_mail_core::db::repo::search::index_message(conn, id)?;
                 }
+                Ok(())
             })
             .await
             .unwrap();
@@ -6429,6 +6430,7 @@ mod search_pagination_adapter_tests {
                     )?;
                     flectar_mail_core::db::repo::search::index_message(conn, id)?;
                 }
+                Ok(())
             })
             .await
             .unwrap();
@@ -6571,6 +6573,7 @@ mod account_removal_snapshot_tests {
         source.core.db.write(|conn| {
             conn.execute("INSERT INTO accounts (id, email, provider, auth_kind, username, incoming_host, incoming_port, smtp_host, smtp_port, created_at, mail_protocol, settings_json)
                 VALUES (1, 'fixture@example.test', 'generic', 'password', 'fixture', 'imap.example.test', 993, 'smtp.example.test', 465, 0, 'imap', '{\"connection\":{\"incomingSecurity\":\"tls\",\"smtpSecurity\":\"tls\"}}')", [])?;
+            Ok(())
         }).await.unwrap();
     }
     #[tokio::test]
